@@ -1,0 +1,130 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Create a permanent library */
+5
+6          libname testref ".";
+NOTE: Libref TESTREF was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_93ea9bde6a524bf3a31f7e8d851cf3d0
+7
+8          DATA testref.EMPDAT;
+9          INPUT   EMPID ENAME $ SALARY DEPT $ DOJ :DATE9.;
+10         LABEL ID = 'Employee ID';
+11         FORMAT DOJ DATE9.;
+12         DATALINES;
+21         ;
+22         run;
+NOTE: Variable ID is uninitialized.
+NOTE: Invalid data for DOJ in line 17 1-1.
+RULE:     ----+----1----+----2
+16        4 Ryan 729.1 HR 
+17        5 Gary 843.2 FIN 06AUG2000
+EMPID=4 ENAME=Ryan SALARY=729.1 DEPT=HR DOJ=. _ERROR_=1 _N_=4
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set TESTREF.EMPDAT has 7 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         /* 30JUL2012 */
+24         PROC PRINT DATA = testref.EMPDAT;
+25         run;
+
+NOTE: There were 7 observations read from the data set TESTREF.EMPDAT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         PROC sort DATA = testref.EMPDAT;
+28            by dept;
+29         run;
+NOTE: There were 7 observations read from the data set TESTREF.EMPDAT.
+NOTE: The data set TESTREF.EMPDAT has 7 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31
+32         /* To view the structure of the data set */
+33         PROC CONTENTS DATA = testref.EMPDAT;run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         /* Date Data type */
+36
+37         DATA DTEMP;
+38         INPUT  @1 DOJ1 mmddyy10. @12 DOJ2 mmddyy10.;
+39         format  DOJ1 date11.  DOJ2 worddate20. ;
+40         DATALINES;
+42         ;
+
+NOTE: The data set WORK.DTEMP has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43         PROC PRINT DATA = DTEMP;
+44         RUN;
+
+NOTE: There were 1 observations read from the data set WORK.DTEMP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46
+47
+48         data df;
+49         infile datalines;
+50         length Rank $10 Name $8. Days 8. ;
+51         input Rank $ Name $ Date :date9. Days ;
+52         format Date date9. ;
+53         datalines;
+58         ;
+59         run;
+
+NOTE: The data set WORK.DF has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61
+62
+63         Data df1;
+64         set df;
+65         IF Days = . THEN Days = 0;
+66         if Name = 'none' THEN Name = ' ';
+67         run;
+
+NOTE: There were 4 observations read from the data set WORK.DF.
+NOTE: The data set WORK.DF1 has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         proc print data=df1;
+70         run;
+
+NOTE: There were 4 observations read from the data set WORK.DF1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

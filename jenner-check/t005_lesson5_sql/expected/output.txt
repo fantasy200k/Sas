@@ -1,0 +1,128 @@
+                                                   The Jenner System             10:45 Saturday, December 19, 2026     1
+
+                           Vehicle   Invoice     Maximum
+Manufacturer  Model name   type        price  horsepower
+--------------------------------------------------------
+Make A        A334 4dr     Sedan       21911         227
+Make A        A764 4dr     Sedan       20478         231
+Make A        A804 4dr     Sedan       28488         223
+Make A        E162 4dr     Sedan       18993         196
+Make A        E592 4dr     Sedan       24154         200
+Make A        G643 2dr     Sports      43093         334
+Make A        G839 SUV     SUV         37086         309
+Make A        K420 4dr     Sedan       26550         169
+Make A        K890 4dr     Sedan       21501         165
+Make A        M471 2dr     Sports      44590         318
+Make A        R248 4dr     Sedan       22462         164
+Make A        R678 4dr     Sedan       27398         168
+Make A        R718 4dr     Sedan       23878         160
+Make A        S925 SUV     SUV         29295         201
+Make A        T506 4dr     Sedan       19451         232
+Make A        T976 4dr     Sedan       26180         228
+Make A        V321 Wagon   Wagon       22913         173
+Make A        V557 2dr     Sports      40369         326
+Make B        A962 SUV     SUV         40171         264
+Make B        C113 4dr     Sedan       18189         161
+Make B        C543 4dr     Sedan       23122         165
+Make B        E358 Wagon   Wagon       24899         218
+Make B        E594 2dr     Sports      34705         348
+Make B        G371 4dr     Sedan       26863         229
+Make B        G801 4dr     Sedan       20138         233
+Make B        G841 4dr     Sedan       21758         225
+Make B        M199 4dr     Sedan       22739         198
+Make B        M629 4dr     Sedan       27727         202
+Make B        R680 2dr     Sports      51187         356
+Make B        R876 SUV     SUV         31658         281
+Make B        S457 4dr     Sedan       19688         197
+Make B        S927 4dr     Sedan       26486         193
+Make B        V285 4dr     Sedan       22176         166
+Make B        V715 4dr     Sedan       20731         170
+Make B        V755 4dr     Sedan       28831         162
+Make C        A494 4dr     Sedan       23407         199
+Make C        A964 4dr     Sedan       18414         195
+Make C        E322 4dr     Sedan       27181         168
+Make C        E752 4dr     Sedan       20378         172
+Make C        E792 4dr     Sedan       22020         190
+Make C        G999 SUV     SUV         31657         236
+Make C        K150 4dr     Sedan       17806         163
+Make C        K580 4dr     Sedan       28062         167
+Make C        M395 Wagon   Wagon       23575         168
+Make C        M631 2dr     Sports      42674         235
+Make C        R408 4dr     Sedan       18849         231
+Make C        R838 4dr     Sedan       23786         234
+Make C        R878 4dr     Sedan       25357         227
+Make C        T236 4dr     Sedan       22445         226
+Make C        T666 4dr     Sedan       27550         230
+Make C        V717 2dr     Sports      38433         227
+Make C        V913 SUV     SUV         39327         253
+Make D        C273 4dr     Sedan       26017         228
+Make D        C703 4dr     Sedan       19514         231
+Make D        E518 Wagon   Wagon       21978         182
+Make D        E754 2dr     Sports      44210         265
+Make D        E950 SUV     SUV         32931         191
+Make D        G101 4dr     Sedan       18027         197
+Make D        G531 4dr     Sedan       28392         200
+Make D        M359 4dr     Sedan       19086         196
+Make D        M789 4dr     Sedan       24074         199
+Make D        M829 4dr     Sedan       25663         192
+Make D        R136 SUV     SUV         24997         208
+Make D        S187 4dr     Sedan       22714         165
+Make D        S617 4dr     Sedan       27871         168
+Make D        T432 Wagon   Wagon       22167         210
+Make D        T668 2dr     Sports      48219         257
+Make D        V445 4dr     Sedan       23692         164
+Make D        V875 4dr     Sedan       28737         167
+Make D        V915 4dr     Sedan       25137         160
+Make E        A224 4dr     Sedan       26335         192
+Make E        A654 4dr     Sedan       19753         196
+Make E        C469 Wagon   Wagon       19580         164
+Make E        C705 2dr     Sports      35730         279
+Make E        E482 4dr     Sedan       23404         165
+Make E        E912 4dr     Sedan       21923         169
+Make E        E952 4dr     Sedan       18243         162
+Make E        G259 SUV     SUV         26223         254
+Make E        K310 4dr     Sedan       19318         229
+Make E        K740 4dr     Sedan       24367         233
+Make E        M555 Wagon   Wagon       20587         224
+Make E        M791 2dr     Sports      40763         287
+Make E        M987 SUV     SUV         26215         288
+Make E        R138 4dr     Sedan       21744         225
+Make E        R568 4dr     Sedan       26681         228
+Make E        T396 4dr     Sedan       23973         197
+Make E        T826 4dr     Sedan       29079         201
+Make E        T866 4dr     Sedan       25439         194
+Make E        V173 SUV     SUV         33954         271
+Make F        A248 Pickup  Truck       27957         214
+Make F        C433 4dr     Sedan       22409         199
+Make F        C863 4dr     Sedan       20992         203
+Make F        C903 4dr     Sedan       17472         195
+Make F        E210 SUV     SUV         27441         243
+Make F        E556 Pickup  Truck       27741         271
+Make F        G261 4dr     Sedan       19555         194
+Make F        G691 4dr     Sedan       24661         198
+Make F        K506 Wagon   Wagon       22854         206
+Make F        K742 2dr     Sports      32029         317
+Make F        M519 4dr     Sedan       27002         167
+                                                   The Jenner System             10:45 Saturday, December 19, 2026     2
+
+DEPT        Salary
+------------------
+FIN         1565.7
+HR           729.1
+IT          1234.8
+OPS          632.8
+                                                   The Jenner System             10:45 Saturday, December 19, 2026     3
+
+DEPT        SALARY
+------------------
+FIN          843.2
+FIN          722.5
+HR           729.1
+IT           623.3
+IT           611.5
+OPS          632.8
+                                                   The Jenner System             10:45 Saturday, December 19, 2026     4
+
+   EMPID  ENAME       SALARY  DEPT            DOJ
+-------------------------------------------------
+       5  Gary         843.2  FIN       06AUG2000

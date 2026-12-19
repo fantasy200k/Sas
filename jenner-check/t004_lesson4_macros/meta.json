@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_lesson4_macros",
+  "source_file": "Lesson 4 Macros (1).sas",
+  "source_blob_sha": "2f78287b0c9ad8b7acae818b01e9436f7d3ef4aa",
+  "source_commit": "87a81e7f2f37713617a4c33066c2923910afa376",
+  "notes": "Copy of the source file with only the libname path changed (to the bundle directory); autoexec.sas supplies a small stand-in for the table the script reads from that library."
+}

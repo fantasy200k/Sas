@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_lesson3_control_flow",
+  "source_file": "Lesson 3 cFlow N Loops.sas",
+  "source_blob_sha": "05b8e03b2e0fdf39ad7bf6a4f873950417b70c14",
+  "source_commit": "87a81e7f2f37713617a4c33066c2923910afa376",
+  "notes": "Script is a byte-identical copy of the source file; autoexec.sas supplies a libname path and small stand-in tables where the script reads data that is not in the repo."
+}

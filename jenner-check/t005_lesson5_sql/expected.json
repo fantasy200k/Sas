@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-19T10:45:22.653764Z",
+  "_captured_run_id": "r_6945b7538a3b4d59be66fba0dced7e56",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set TESTREF.EMPDAT has 8 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

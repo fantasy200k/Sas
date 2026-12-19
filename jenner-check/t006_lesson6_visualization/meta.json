@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_lesson6_visualization",
+  "source_file": "Lesson 6 data Visualization (1).sas",
+  "source_blob_sha": "935b4bab2d166b73fa764e427d39777e9c1767bb",
+  "source_commit": "87a81e7f2f37713617a4c33066c2923910afa376",
+  "notes": "Script is a byte-identical copy of the source file; autoexec.sas supplies a libname path and small stand-in tables where the script reads data that is not in the repo."
+}

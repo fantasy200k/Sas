@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-19T10:45:17.091679Z",
+  "_captured_run_id": "r_2802491324be4bc9b493c7322e5e3674",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SUM_DF has 1 observations and 2 variables.",
+    "NOTE: The data set WORK.STRG_EX1 has 1 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

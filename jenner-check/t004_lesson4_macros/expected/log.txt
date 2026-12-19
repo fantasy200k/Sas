@@ -1,0 +1,176 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname testref ".";
+NOTE: Libref TESTREF was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c10898e12d60490f98697111f27bfbdc
+4          /* mock of the permanent table created in Lesson 1, so later lessons can run standalone */
+5          data testref.empdat;
+6          INPUT EMPID ENAME $ SALARY DEPT $ DOJ :DATE9.;
+7          FORMAT DOJ DATE9.;
+8          DATALINES;
+17         ;
+18         run;
+
+NOTE: The data set TESTREF.EMPDAT has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19
+20         /* Om Vakraduntaaya Namah */
+21         /* SAS Macros */
+22
+23
+24         libname testref ".";
+NOTE: Libref TESTREF was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c10898e12d60490f98697111f27bfbdc
+25         proc print data=testref.empdat;
+26         where salary > 100;
+27         title "Employee Salary as of &sysday &sysdate &systime"
+28         run;
+
+NOTE: There were 8 observations read from the data set TESTREF.EMPDAT.
+      WHERE salary>100;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         %put _automatic_;
+AUTOMATIC SQLEXITCODE 0
+AUTOMATIC SQLOBS 0
+AUTOMATIC SQLOOPS 0
+AUTOMATIC SQLRC 0
+AUTOMATIC SQLXMSG
+AUTOMATIC SQLXOBS 0
+AUTOMATIC SQLXRC 0
+AUTOMATIC SYSADDRBITS 64
+AUTOMATIC SYSBUFFR
+AUTOMATIC SYSCC 0
+AUTOMATIC SYSCHARWIDTH 1
+AUTOMATIC SYSCMD
+AUTOMATIC SYSCOMSIGNONRC 0
+AUTOMATIC SYSDATASTEPPHASE
+AUTOMATIC SYSDATE 01JAN20
+AUTOMATIC SYSDATE9 01JAN2020
+AUTOMATIC SYSDAY Wednesday
+AUTOMATIC SYSDBMSG
+AUTOMATIC SYSDBRC 0
+AUTOMATIC SYSDEVIC
+AUTOMATIC SYSDISPLAY
+AUTOMATIC SYSDMG 0
+AUTOMATIC SYSDOLLARCHAR $
+AUTOMATIC SYSDSN TESTREF EMPDAT                          
+AUTOMATIC SYSENCODING UTF-8
+AUTOMATIC SYSENDIAN LITTLE
+AUTOMATIC SYSENV BACK
+AUTOMATIC SYSERR 0
+AUTOMATIC SYSERRORTEXT
+AUTOMATIC SYSFILRC 0
+AUTOMATIC SYSHOSTINFOLONG Linux LIN X64
+AUTOMATIC SYSHOSTNAME
+AUTOMATIC SYSINCLUDEFILEDEVICE
+AUTOMATIC SYSINCLUDEFILEDIR
+AUTOMATIC SYSINCLUDEFILEFILEREF
+AUTOMATIC SYSINCLUDEFILENAME
+AUTOMATIC SYSINDEX 0
+AUTOMATIC SYSINFO 0
+AUTOMATIC SYSJOBID 11454
+AUTOMATIC SYSLAST TESTREF.EMPDAT                          
+AUTOMATIC SYSLCKRC 0
+AUTOMATIC SYSLIBRC 0
+AUTOMATIC SYSLICNO
+AUTOMATIC SYSLOGAPPLNAME
+AUTOMATIC SYSMACRONAME
+AUTOMATIC SYSMAXLONG 9007199254740992
+AUTOMATIC SYSMENV S
+AUTOMATIC SYSMSG
+AUTOMATIC SYSNCPU 2
+AUTOMATIC SYSNOBS 8
+AUTOMATIC SYSODSESCAPECHAR 03
+AUTOMATIC SYSODSGRAPHICS 1
+AUTOMATIC SYSPARM
+AUTOMATIC SYSPRINTTOLIST
+AUTOMATIC SYSPRINTTOLOG
+AUTOMATIC SYSPROCESSID 11454
+AUTOMATIC SYSPROCESSMODE SAS Batch Mode
+AUTOMATIC SYSPROCESSNAME JENNER
+AUTOMATIC SYSPROCNAME
+AUTOMATIC SYSRC 0
+AUTOMATIC SYSSCP LIN X64
+AUTOMATIC SYSSCPL LINUX
+AUTOMATIC SYSSITE
+AUTOMATIC SYSSIZEOFLONG 8
+AUTOMATIC SYSSIZEOFPTR 8
+AUTOMATIC SYSSIZEOFUNICODE 4
+AUTOMATIC SYSSMTPREPLYCODE 0
+AUTOMATIC SYSSMTPREPLYTEXT
+AUTOMATIC SYSSTARTID
+AUTOMATIC SYSSTARTNAME
+AUTOMATIC SYSTCPIPHOSTNAME
+AUTOMATIC SYSTIME 12:00
+AUTOMATIC SYSTIMEZONE UTC
+AUTOMATIC SYSTIMEZONEIDENT UTC
+AUTOMATIC SYSTIMEZONEOFFSET 0
+AUTOMATIC SYSUSERID
+AUTOMATIC SYSVER 9.4
+AUTOMATIC SYSVLONG Jenner v1.5.144 (bda821777f x86_64-unknown-linux-gnu)
+AUTOMATIC SYSVLONG4 Jenner v1.5.144 (bda821777f x86_64-unknown-linux-gnu 20261216T214545Z)
+AUTOMATIC SYSWARNINGTEXT
+AUTOMATIC SYS_PROCHTTP_STATUS_CODE
+AUTOMATIC SYS_PROCHTTP_STATUS_PHRASE
+AUTOMATIC SYS_SQL_IP_ALL -1
+AUTOMATIC SYS_SQL_IP_STMT
+31
+32         /* create user defined macro  and use it alongwith automatic macros */
+33
+34         %let dept = "IT";
+35
+36         proc print data = testref.empdat;
+37         where dept = &dept;
+38         title "Salary of IT department employees as of &sysday &sysdate &systime";
+39         quit;
+
+NOTE: There were 3 observations read from the data set TESTREF.EMPDAT.
+      WHERE dept='IT';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         /* using macro statement */
+42         /* here test is name of the macro & demo is parameter */
+43         %macro test (demo=);
+44         proc print data=testref.empdat;
+45         where SALARY > &demo;
+46         run;
+47         %mend;
+48         %test (demo =600);
+
+NOTE: There were 6 observations read from the data set TESTREF.EMPDAT.
+      WHERE SALARY>600;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         %let DF =testref.empdat;
+51         %let var = SALARY;
+52         proc means data = &DF;
+53         title "%UPCASE (%SCAN(&var,1))  ";
+54         var &var;
+55         class ENAME;
+56         run;
+NOTE: There were 8 observations read from the data set TESTREF.EMPDAT.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
