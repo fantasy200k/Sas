@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_lesson1_empdat",
+  "source_file": "Lesson 1 (1).sas",
+  "source_blob_sha": "5077609177b573770ddfdb08378c549e38e21f40",
+  "source_commit": "87a81e7f2f37713617a4c33066c2923910afa376",
+  "notes": "Copy of the source file with only the libname path changed (to the bundle directory)."
+}

@@ -1,0 +1,32 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Om Vignaharta Ganeshaya Namah */
+5
+6          data sum_df ;
+7          	x1 = sum(2,3,4);
+8          	x2 = sum(3,.,5);
+9          run;
+
+NOTE: The data set WORK.SUM_DF has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+10
+11
+12         data strg_ex1;
+13         	x = "Hello World";
+14         	y = substr(x,1,10);
+15
+16         	z = substr(x,1,11);
+17         run;
+
+NOTE: The data set WORK.STRG_EX1 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

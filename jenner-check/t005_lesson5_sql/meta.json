@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_lesson5_sql",
+  "source_file": "Lesson 5 SQL (1).sas",
+  "source_blob_sha": "9d2de903e735e3cef33dec0e2c5b4d2fc06130a1",
+  "source_commit": "87a81e7f2f37713617a4c33066c2923910afa376",
+  "notes": "Copy of the source file with only the libname path changed (to the bundle directory); autoexec.sas supplies a small stand-in for the table the script reads from that library."
+}

@@ -1,0 +1,240 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname testref ".";
+NOTE: Libref TESTREF was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_35cd1760f8a04c3aab85dcc4db5a3a21
+4          /* small stand-in for the autoInsurance table the script reads */
+5          data testref.autoinsurance;
+6          input Id Age Marital :$8. Default CarInsurance;
+7          datalines;
+16         ;
+17         run;
+
+NOTE: The data set TESTREF.AUTOINSURANCE has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         /* vignaharta Ganeshaya Namah */
+20
+21         proc univariate data = sashelp.cars;
+22            histogram horsepower
+23            / midpoints = 176 to 350 by 50;
+24         run;
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+NOTE: There were 100 observations read from the data set SASHELP.CARS.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.09 seconds
+      
+
+25
+26         proc freq data = testref.autoinsurance;
+27         Tables marital default;
+28         run;
+NOTE: There were 8 observations read from the data set TESTREF.AUTOINSURANCE.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         /* box plot */
+31
+32         PROC SQL;
+33         create table CARS1 as
+34         SELECT make, model, type, invoice, horsepower, length, weight
+35            FROM
+36            SASHELP.CARS
+37            WHERE make in ('Audi','BMW')
+38         ;
+NOTE: Table WORK.CARS1 created, with 0 rows and 7 columns.
+39         RUN;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+40
+41         PROC SGPLOT  DATA = CARS1;
+42            VBOX horsepower
+43            / category = type;
+44
+45            title 'Horsepower of cars by types';
+46         RUN;
+NOTE: No observations in data set WORK.CARS1.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48
+49
+50
+51         /* bar plot */
+52
+53         PROC SQL;
+54         create table CARS1 as
+55         SELECT make, model, type, invoice, horsepower, length, weight
+56            FROM
+57            SASHELP.CARS
+58            WHERE make in ('Audi','BMW')
+59         ;
+NOTE: Table WORK.CARS1 created, with 0 rows and 7 columns.
+60         RUN;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+61
+62         proc SGPLOT data = work.cars1;
+63         vbar length ;
+64         title 'Lengths of cars';
+65         run;
+NOTE: No observations in data set WORK.CARS1.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66         quit;
+67
+68         /* Box Plot */
+69         PROC SQL;
+70         create table CARS1 as
+71         SELECT make, model, type, invoice, horsepower, length, weight
+72            FROM
+73            SASHELP.CARS
+74            WHERE make in ('Audi','BMW')
+75         ;
+NOTE: Table WORK.CARS1 created, with 0 rows and 7 columns.
+76         RUN;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+77
+78         /* You can use the SGPLOT procedure
+79           to create statistical graphics such
+80           as histograms and regression plots, in addition to simple
+81            graphics such as scatter plots and line plot  */
+82
+83
+84         /* Pie Chart */
+85
+86         PROC SQL;
+87         create table CARS1 as
+88         SELECT make, model, type, invoice, horsepower, length, weight
+89          FROM
+90         SASHELP.CARS
+91         WHERE make in ('Audi','BMW')
+92         ;
+NOTE: Table WORK.CARS1 created, with 0 rows and 7 columns.
+93         RUN;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+94
+95
+96         /* Scatter Plots */
+97         PROC SQL;
+98         create table CARS1 as
+99         SELECT make, model, type, invoice, horsepower, length, weight
+100        FROM
+101        SASHELP.CARS
+102        WHERE make in ('Audi','BMW')
+103        ;
+NOTE: Table WORK.CARS1 created, with 0 rows and 7 columns.
+104        RUN;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+105
+106        TITLE 'Scatterplot - Two Variables';
+107        PROC sgscatter  DATA = CARS1;
+108           PLOT horsepower*Invoice
+109           / datalabel = make group = type grid;
+110           title 'Horsepower vs. Invoice for car makers by types';
+111        RUN;
+NOTE: No observations in data set WORK.CARS1.
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113
+114        PROC TEMPLATE;
+115           DEFINE STATGRAPH pie;
+116              BEGINGRAPH;
+117                 LAYOUT REGION;
+118                    PIECHART CATEGORY = type /
+119                    DATALABELLOCATION = OUTSIDE
+120                    CATEGORYDIRECTION = CLOCKWISE
+121                    START = 180 NAME = 'pie';
+122                    DISCRETELEGEND 'pie' /
+123                    TITLE = 'Car Types';
+124                 ENDLAYOUT;
+125              ENDGRAPH;
+126           END;
+127        RUN;
+NOTE: STATGRAPH 'pie' has been saved to: SASUSER.TEMPLAT
+NOTE: PROCEDURE TEMPLATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128        PROC SGRENDER DATA = cars1
+129                    TEMPLATE = pie;
+130        RUN;
+NOTE: No observations in data set WORK.CARS1.
+NOTE: PROCEDURE SGRENDER used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+131
+132
+133        PROC TEMPLATE;
+134           DEFINE STATGRAPH pie;
+135              BEGINGRAPH;
+136                 LAYOUT REGION;
+137                    PIECHART CATEGORY = type / Group = make
+138                    DATALABELLOCATION = INSIDE
+139                    DATALABELCONTENT = ALL
+140                    CATEGORYDIRECTION = CLOCKWISE
+141                    DATASKIN = SHEEN
+142                    START = 180 NAME = 'pie';
+143                    DISCRETELEGEND 'pie' /
+144                    TITLE = 'Car Types';
+145                 ENDLAYOUT;
+146              ENDGRAPH;
+147           END;
+148        RUN;
+NOTE: Overwriting existing template/link: pie
+NOTE: STATGRAPH 'pie' has been saved to: SASUSER.TEMPLAT
+NOTE: PROCEDURE TEMPLATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+149        PROC SGRENDER DATA = cars1
+150                    TEMPLATE = pie;
+151        RUN;
+NOTE: No observations in data set WORK.CARS1.
+NOTE: PROCEDURE SGRENDER used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

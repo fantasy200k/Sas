@@ -1,0 +1,61 @@
+                                    Employee Salary as of Wednesday 01JAN20 12:00run                                   1
+                                                                                 10:45 Saturday, December 19, 2026
+
+                                 Obs    EMPID    ENAME     SALARY    DEPT          DOJ
+
+                                  1       1      Rick       623.3    IT      02APR2001
+                                  2       2      Dan        515.2    OPS     11JUL2012
+                                  3       3      Mike       611.5    IT      21OCT2000
+                                  4       4      Ryan       729.1    HR              .
+                                  5       5      Gary       843.2    FIN     06AUG2000
+                                  6       6      Tusar      578.6    IT      01MAR2009
+                                  7       7      Pranab     632.8    OPS     16AUG1998
+                                  8       8      Rasmi      722.5    FIN     13SEP2014
+
+                            Salary of IT department employees as of Wednesday 01JAN20 12:00                            2
+                                                                                 10:45 Saturday, December 19, 2026
+
+                                  Obs    EMPID    ENAME    SALARY    DEPT          DOJ
+
+                                   1       1      Rick      623.3     IT     02APR2001
+                                   3       3      Mike      611.5     IT     21OCT2000
+                                   6       6      Tusar     578.6     IT     01MAR2009
+
+                            Salary of IT department employees as of Wednesday 01JAN20 12:00                            3
+                                                                                 10:45 Saturday, December 19, 2026
+
+                                 Obs    EMPID    ENAME     SALARY    DEPT          DOJ
+
+                                  1       1      Rick       623.3    IT      02APR2001
+                                  3       3      Mike       611.5    IT      21OCT2000
+                                  4       4      Ryan       729.1    HR              .
+                                  5       5      Gary       843.2    FIN     06AUG2000
+                                  7       7      Pranab     632.8    OPS     16AUG1998
+                                  8       8      Rasmi      722.5    FIN     13SEP2014
+
+                                                        SALARY                   10:45 Saturday, December 19, 2026     4
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : SALARY
+
+                                N
+                  ENAME       Obs    N            Mean         Std Dev         Minimum         Maximum
+                  ------------------------------------------------------------------------------------
+                  Dan           1    1     515.2000000               .     515.2000000     515.2000000
+
+                  Gary          1    1     843.2000000               .     843.2000000     843.2000000
+
+                  Mike          1    1     611.5000000               .     611.5000000     611.5000000
+
+                  Pranab        1    1     632.8000000               .     632.8000000     632.8000000
+
+                  Rasmi         1    1     722.5000000               .     722.5000000     722.5000000
+
+                  Rick          1    1     623.3000000               .     623.3000000     623.3000000
+
+                  Ryan          1    1     729.1000000               .     729.1000000     729.1000000
+
+                  Tusar         1    1     578.6000000               .     578.6000000     578.6000000
+                  ------------------------------------------------------------------------------------
+
